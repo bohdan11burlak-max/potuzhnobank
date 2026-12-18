@@ -1,0 +1,92 @@
+
+!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d39">
+<title>Потужнобанк — твій банк</title>
+<style>
+:root{--navy:#101d39;--blue:#1769d2;--cyan:#19a6bb;--bg:#f3f6fb;--card:#fff;--text:#17243b;--muted:#758198;--line:#e7edf5;--green:#14966b;--shadow:0 12px 35px #162b4b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:35px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.3px;font-size:17px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#1ca8c5,#2465d4);display:grid;place-items:center;font-weight:950;font-size:17px;box-shadow:0 8px 20px #1387b755}
+.nav{display:grid;gap:8px}.nav button{padding:13px 14px;border-radius:12px;background:transparent;color:#bdc9dc;text-align:left;font-weight:650}.nav button.active,.nav button:hover{background:#ffffff17;color:#fff}.nav .ico{display:inline-block;width:28px}
+.aside-bottom{margin-top:auto;color:#8fa0bc;font-size:12px;line-height:1.6}
+main{padding:30px clamp(18px,4vw,55px);max-width:1450px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}.welcome h1{font-size:clamp(23px,3vw,31px);margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}.profile{display:flex;align-items:center;gap:10px;font-weight:700}.avatar{width:40px;height:40px;border-radius:50%;background:#dceaff;color:#1769d2;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.9fr);gap:20px}.card{background:var(--card);border-radius:20px;padding:23px;box-shadow:var(--shadow);border:1px solid #edf1f7}
+.balance{background:linear-gradient(120deg,#101d39 0%,#174b85 65%,#148da8 100%);color:white;position:relative;overflow:hidden;min-height:240px}.balance:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+.eyebrow{font-size:13px;color:#c4d4e9}.amount{font-size:clamp(34px,5vw,47px);font-weight:850;letter-spacing:-1.5px;margin:12px 0 20px}.balance-foot{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:1}.card-number{letter-spacing:3px;font-size:14px;color:#d4e2f5}.chip{width:37px;height:27px;border:1px solid #ffffff99;border-radius:7px;background:linear-gradient(135deg,#d9e3d5aa,#ffffff22)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}.section-title h2{font-size:18px;margin:0}.section-title span{font-size:13px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.action{background:white;border:1px solid var(--line);border-radius:16px;padding:16px 8px;color:var(--text);font-weight:700;box-shadow:var(--shadow);transition:.2s}.action:hover{transform:translateY(-3px);border-color:#b8d3f8}.action b{display:grid;place-items:center;margin:0 auto 9px;width:39px;height:39px;border-radius:13px;background:#eaf2ff;color:#1769d2;font-size:20px}
+.side-card h3{margin:0 0 16px;font-size:17px}.bank-card{background:linear-gradient(135deg,#243d65,#17233c 75%);border-radius:17px;padding:19px;color:white;min-height:180px;position:relative;overflow:hidden}.bank-card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:28px solid #ffffff0b;right:-50px;top:-40px}.bank-card .small{font-size:11px;letter-spacing:1.4px;color:#b8c7dd}.bank-card .brandline{display:flex;justify-content:space-between;align-items:center;font-weight:800}.bank-card .digits{letter-spacing:2px;margin:26px 0 17px;font-size:15px}.bank-card .holder{font-size:11px;color:#bdcbe0}
+.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.stat:last-child{border:0}.stat strong{font-weight:750}
+.transactions{display:grid;gap:10px}.transaction{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon{width:42px;height:42px;border-radius:14px;background:#f0f4fa;display:grid;place-items:center;font-size:19px}.tx-info{flex:1}.tx-info strong{display:block;font-size:14px}.tx-info small{color:var(--muted);font-size:12px}.tx-amount{font-weight:800;font-size:14px}.positive{color:var(--green)}
+.modal{display:none;position:fixed;inset:0;background:#08152bcc;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(430px,100%);background:white;border-radius:20px;padding:25px;box-shadow:0 25px 80px #0003}.dialog h2{margin:0 0 8px}.dialog p{margin:0 0 18px;color:var(--muted);font-size:14px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;font-weight:700}.field input{padding:12px 13px;border:1px solid #dce4ef;border-radius:11px;outline:none}.field input:focus{border-color:var(--blue)}.primary{background:var(--blue);color:white;padding:13px 16px;border-radius:11px;font-weight:800;width:100%;margin-top:8px}.secondary{background:#eef2f8;color:#35445d;padding:11px 15px;border-radius:11px;font-weight:700;width:100%;margin-top:9px}.notice{font-size:13px;min-height:18px;margin-top:10px;color:var(--green)}
+footer{text-align:center;color:#98a3b5;font-size:12px;margin:28px 0 5px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:13px 16px;flex-direction:row;align-items:center;gap:15px;position:sticky;top:0;z-index:3}.brand{font-size:14px}.logo{width:36px;height:36px}.nav{display:flex;gap:3px;overflow:auto}.nav button{white-space:nowrap;padding:10px;font-size:12px}.nav .ico{width:auto;margin-right:5px}.aside-bottom{display:none}main{padding-top:22px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.topbar{align-items:flex-start}.profile .profile-name{display:none}.actions{grid-template-columns:repeat(2,1fr)}.card{padding:18px}.balance{min-height:215px}.section-title{margin-top:22px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+ <div class="brand"><div class="logo">ПБ</div><span>ПОТУЖНОБАНК</span></div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Головна</button>
+  <button data-page="cards"><span class="ico">▣</span>Мої картки</button>
+  <button data-page="history"><span class="ico">↕</span>Історія</button>
+ </nav>
+ <div class="aside-bottom">Потужний банк.<br>Потужні можливості.<br><br>© 2026 Потужнобанк</div>
+</aside>
+<main>
+ <div class="topbar"><div class="welcome"><h1>Привіт, Богдане! 👋</h1><p>Радий бачити тебе в Потужнобанку</p></div><div class="profile"><div class="avatar">Б</div><span class="profile-name">Богдан</span></div></div>
+ <section id="homePage">
+  <div class="grid">
+   <div>
+    <div class="card balance"><div class="eyebrow">ЗАГАЛЬНИЙ БАЛАНС</div><div class="amount" id="balance">25 000,00 ₴</div><div class="balance-foot"><div><div class="eyebrow">ПОТУЖНА КАРТКА</div><div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div></div><div class="chip"></div></div></div>
+    <div class="section-title"><h2>Швидкі дії</h2><span>Керуй грошима</span></div>
+    <div class="actions">
+     <button class="action" data-open="transfer"><b>↗</b>Переказ</button>
+     <button class="action" data-open="topup"><b>＋</b>Поповнити</button>
+     <button class="action" data-page="history"><b>↕</b>Історія</button>
+     <button class="action" data-page="cards"><b>▣</b>Картка</button>
+    </div>
+    <div class="section-title"><h2>Останні операції</h2><span>Демо-історія</span></div>
+    <div class="card transactions" id="transactions"></div>
+   </div>
+   <div>
+    <div class="card side-card"><h3>Моя картка</h3><div class="bank-card"><div class="brandline"><span>ПОТУЖНОБАНК</span><span>◉</span></div><div class="small" style="margin-top:14px">DEBIT CARD</div><div class="digits">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div><div class="brandline"><span class="holder">БОГДАН</span><span style="font-size:19px">VISA</span></div></div><div class="stat" style="margin-top:12px"><span>Тип картки</span><strong>Потужна</strong></div><div class="stat"><span>Валюта</span><strong>UAH ₴</strong></div><div class="stat"><span>Статус</span><strong class="positive">Активна</strong></div></div>
+    <div class="card side-card" style="margin-top:18px"><h3>Потужна порада 💡</h3><p style="font-size:14px;line-height:1.6;color:var(--muted);margin:0">Плануй витрати, стеж за балансом і збирай на свої мрії!</p></div>
+   </div>
+  </div>
+ </section>
+ <section id="cardsPage" style="display:none"><div class="card side-card" style="max-width:560px"><h2>Мої картки</h2><p style="color:var(--muted)">Твоя головна демонстраційна картка</p><div class="bank-card"><div class="brandline"><span>ПОТУЖНОБАНК</span><span>◉</span></div><div class="small" style="margin-top:14px">DEBIT CARD</div><div class="digits">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div><div class="brandline"><span class="holder">БОГДАН</span><span style="font-size:19px">VISA</span></div></div><div class="stat" style="margin-top:16px"><span>Баланс</span><strong id="cardBalance">25 000,00 ₴</strong></div><div class="stat"><span>Статус</span><strong class="positive">Активна (демо)</strong></div></div></section>
+ <section id="historyPage" style="display:none"><div class="card"><h2 style="margin-top:0">Історія операцій</h2><div class="transactions" id="allTransactions"></div></div></section>
+ <footer>Це демонстраційний сайт. Він не є справжнім банком і не обробляє реальні платежі.</footer>
+</main>
+</div>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Переказ</h2><p id="modalDesc">Демо-операція в Потужнобанку</p><form id="operationForm"><div class="field" id="recipientField"><label for="recipient">Отримувач</label><input id="recipient" placeholder="Ім'я отримувача" autocomplete="off"></div><div class="field"><label for="sum">Сума (грн)</label><input id="sum" type="number" min="1" max="1000000" placeholder="Наприклад, 250" required></div><button class="primary" type="submit" id="submitOperation">Підтвердити</button><div class="notice" id="notice" role="status"></div><button class="secondary" type="button" id="closeModal">Закрити</button></form></div></div>
+<script>
+let balance=25000, entries=[
+ {name:'Покупка в магазині',date:'Сьогодні · 12:40',amount:-350,icon:'🛍️'},
+ {name:'Поповнення рахунку',date:'Учора · 16:20',amount:2000,icon:'💰'},
+ {name:'Кава',date:'Учора · 10:15',amount:-85,icon:'☕'}
+],mode='transfer';
+const money=n=>n.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₴';
+function render(){document.querySelectorAll('#balance,#cardBalance').forEach(x=>x.textContent=money(balance));let html=entries.map(e=>`<div class="transaction"><div class="tx-icon">${e.icon}</div><div class="tx-info"><strong>${escapeHtml(e.name)}</strong><small>${e.date}</small></div><div class="tx-amount ${e.amount>0?'positive':''}">${e.amount>0?'+':'−'}${money(Math.abs(e.amount))}</div></div>`).join('');document.getElementById('transactions').innerHTML=html;document.getElementById('allTransactions').innerHTML=html}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(p){['home','cards','history'].forEach(x=>document.getElementById(x+'Page').style.display=x===p?'block':'none');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const modal=document.getElementById('modal');
+function openModal(m){mode=m;document.getElementById('modalTitle').textContent=m==='transfer'?'Переказ коштів':'Поповнення рахунку';document.getElementById('modalDesc').textContent='Це лише демонстраційна операція — справжні гроші не використовуються.';document.getElementById('recipientField').style.display=m==='transfer'?'grid':'none';document.getElementById('submitOperation').textContent=m==='transfer'?'Переказати':'Поповнити';document.getElementById('notice').textContent='';document.getElementById('operationForm').reset();modal.classList.add('show')}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.open)));
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.getElementById('operationForm').addEventListener('submit',e=>{e.preventDefault();let sum=Number(document.getElementById('sum').value),recipient=document.getElementById('recipient').value.trim(),notice=document.getElementById('notice');if(!Number.isFinite(sum)||sum<=0||sum>1000000){notice.style.color='#c0392b';notice.textContent='Введи коректну суму.';return}if(mode==='transfer'&&!recipient){notice.style.color='#c0392b';notice.textContent='Вкажи отримувача.';return}if(mode==='transfer'&&sum>balance){notice.style.color='#c0392b';notice.textContent='Недостатньо коштів на демо-рахунку.';return}balance+=mode==='topup'?sum:-sum;entries.unshift({name:mode==='topup'?'Демо поповнення':'Переказ: '+recipient,date:'Щойно',amount:mode==='topup'?sum:-sum,icon:mode==='topup'?'💰':'↗️'});render();notice.style.color='#14966b';notice.textContent='Готово! Демо-операцію виконано.';setTimeout(()=>modal.classList.remove('show'),1000)});
+render();
+</script>
+</body>
+</html>
